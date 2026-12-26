@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0f3d5c">
+<title>أجندة مسؤول التدريب — إدارة سلامة المرضى بمطروح</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="أجندة التدريب">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css?v=16">
+<script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js" async defer></script>
+</head>
+<body>
+
+<div id="login">
+  <div class="login-card">
+    <div class="logo"><img src="logo.png" alt="شعار منظومة التدريب"></div>
+    <h1>أجندة مسؤول التدريب</h1>
+    <p>إدارة سلامة المرضى — مديرية الشؤون الصحية بمطروح</p>
+    <div id="gbtn" style="display:flex;justify-content:center;margin:6px 0 4px"></div>
+    <div id="pinBox" class="hide">
+      <div class="pin-wrap">
+        <input id="pinInput" class="pin-input" type="password" inputmode="text" maxlength="24"
+               placeholder="الرقم السري" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" dir="ltr">
+        <button type="button" class="pin-eye" id="pinEye" aria-label="إظهار الرقم السري">👁</button>
+      </div>
+      <button class="btn block" id="loginBtn" style="margin-top:6px">دخول بالرقم السري</button>
+    </div>
+    <div class="login-err" id="loginErr"></div>
+    <div class="pin-warn">الدخول برقم سري خاص بك. بيانات المرشحين والمتدربين محفوظة على سيرفر جوجل ولا تُعرض لأي شخص بدون الرقم.</div>
+  </div>
+</div>
+
+<div id="app" class="hide">
+  <header class="top">
+    <div class="brand">
+      <div class="mark"><img src="logo.png" alt="شعار منظومة التدريب"></div>
+      <div>
+        <b>أجندة مسؤول التدريب</b>
+        <span>إدارة سلامة المرضى — مطروح</span>
+      </div>
+    </div>
+    <div class="grow"></div>
+    <button class="icon-btn" id="btnSearch" title="بحث">🔍</button>
+    <button class="icon-btn" id="btnAlerts" title="التنبيهات">🔔<span class="dot hide" id="alertDot"></span></button>
+    <button class="icon-btn" id="btnInstall" title="تثبيت التطبيق" style="display:none">⬇️</button>
+  </header>
+
+  <nav class="tabs" id="nav">
+    <button data-view="dash" class="on"><span class="ic">🏠</span><span>الرئيسية</span></button>
+    <button data-view="cal"><span class="ic">📅</span><span>الأجندة</span></button>
+    <button data-view="courses"><span class="ic">🎓</span><span>الدورات</span></button>
+    <button data-view="reports"><span class="ic">📊</span><span>التقارير</span></button>
+    <button data-view="more"><span class="ic">⋯</span><span>المزيد</span></button>
+  </nav>
+
+  <main id="view"></main>
+</div>
+
+<div id="modalRoot"></div>
+<div id="toast"></div>
+
+<script src="app.js?v=57"></script>
+</body>
+</html>
